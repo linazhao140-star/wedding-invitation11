@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation - 赵婷婷 ❤ 梅东洋</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Times New Roman", "SimSun", serif;
+      background: linear-gradient(to bottom, #fffafc, #fdeef3);
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-size: 2.4em;
+      color: #b84a62;
+      margin-bottom: 0.4em;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #444;
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      padding: 30px;
+    }
+
+    .album img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .album img:hover {
+      transform: scale(1.05);
+    }
+
+    .details {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 16px;
+      margin: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .details h2 {
+      color: #b84a62;
+      margin-bottom: 0.5em;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: #b84a62;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .map-link:hover {
+      background: #933a4e;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+      padding: 20px;
+    }
+
+    /* Floating petals */
+    .petal {
+      position: fixed;
+      top: -10%;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,182,193,0.6);
+      border-radius: 50%;
+      animation: fall linear infinite;
+      z-index: 1000;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💍 Wedding Invitation 💍</h1>
+    <p>我们诚挚邀请您见证 <br> <strong>赵婷婷</strong> ❤ <strong>梅东洋</strong> 的幸福时刻</p>
+  </header>
+
+  <section class="album">
+    <img src="精修-IMG_6696.jpg" alt="wedding photo 1">
+    <img src="精修-IMG_6708.jpg" alt="wedding photo 2">
+    <img src="精修-IMG_6725.jpg" alt="wedding photo 3">
+    <img src="精修-IMG_6748.jpg" alt="wedding photo 4">
+  </section>
+
+  <section class="details">
+    <h2>💒 婚礼详情</h2>
+    <p>日期: <strong>2025年9月30日</strong></p>
+    <p>地点: <strong>四川省资阳市安岳县 西美酒店</strong></p>
+    <a class="map-link" href="https://www.amap.com" target="_blank">📍 点击查看高德地图</a>
+  </section>
+
+  <footer>
+    <p>With love, <br> 赵婷婷 & 梅东洋</p>
+  </footer>
+
+  <!-- Floating Music Player -->
+  <div class="music-player" style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(6px);
+  ">
+    <iframe allow="autoplay *; encrypted-media *;"
+            frameborder="0"
+            height="150"
+            style="width:280px;overflow:hidden;background:transparent;border:none;"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"
+            src="https://embed.music.apple.com/cn/album/sweet-nothing/1649434004?i=1649434507">
+    </iframe>
+  </div>
+
+  <!-- Generate floating petals -->
+  <script>
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+      petal.style.opacity = Math.random();
+      document.body.appendChild(petal);
+
+      setTimeout(() => { petal.remove(); }, 10000);
+    }
+
+    setInterval(createPetal, 500);
+  </script>
+
+</body>
+</html>
